@@ -20,6 +20,11 @@ import tensorflow as tf
 import matplotlib.pyplot as plt
 import shap
 from lime.lime_tabular import LimeTabularExplainer
+import sys
+import importlib.util
+
+st.write("Python version:", sys.version)
+st.write("Joblib module:", importlib.util.find_spec("joblib"))
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
