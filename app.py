@@ -8,25 +8,47 @@ Run from the project root:
     streamlit run app.py
 """
 
+
 from pathlib import Path
 import json
 import warnings
+import sys
+import importlib.util
 
+import streamlit as st
+
+# Configure Streamlit before displaying anything
+st.set_page_config(
+    page_title="Explainable AI | Network Intrusion Detection",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# Temporary deployment diagnostics
+st.subheader("Deployment Diagnostics")
+st.write("Python version:", sys.version)
+
+joblib_spec = importlib.util.find_spec("joblib")
+st.write("Joblib module:", joblib_spec)
+
+if joblib_spec is None:
+    st.error("Joblib is not installed in the Streamlit environment.")
+    st.stop()
+
+# Import joblib after checking its availability
 import joblib
+
+# Remaining project dependencies
 import numpy as np
 import pandas as pd
-import streamlit as st
 import tensorflow as tf
 import matplotlib.pyplot as plt
 import shap
 from lime.lime_tabular import LimeTabularExplainer
-import sys
-import importlib.util
-
-st.write("Python version:", sys.version)
-st.write("Joblib module:", importlib.util.find_spec("joblib"))
 
 warnings.filterwarnings("ignore", category=FutureWarning)
+
 
 # ---------------------------------------------------------------------
 # PAGE CONFIGURATION AND THEME
